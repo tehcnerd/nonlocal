@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #111110;
+  --bg-surface: #181715;
+  --bg-elevated: #1E1C19;
+  --ink-primary: #EBE3D5;
+  --ink-muted: #9E9587;
+  --accent-gold: #D4A853;
+  --accent-terracotta: #C9644A;
+  --accent-sage: #7D9B76;
+  --border-hairline: rgba(235, 227, 213, 0.12);
+  --border-gold: rgba(212, 168, 83, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Editorial flat surface panels — crisp hairline borders, zero neon */
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(235, 227, 213, 0.24);
+}
+
+.glass-panel-glow {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+}
+
+/* Marquee animation for editorial hero band */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111110;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C2A26;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A853;
+}
